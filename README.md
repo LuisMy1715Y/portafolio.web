@@ -2,7 +2,7 @@
 
 Portafolio personal de Luis Miguel Hernández, desarrollador de software junior en Medellín, Colombia. Frontend con React, Next.js, TypeScript y Astro, y APIs con NestJS.
 
-- Sitio: [portafolio-web-five-xi.vercel.app](https://portafolio-web-five-xi.vercel.app/)
+- Sitio: [portafolioweb-wine.vercel.app](https://portafolioweb-wine.vercel.app/)
 - CV: [cv-one-gilt.vercel.app](https://cv-one-gilt.vercel.app/)
 
 ## Stack
