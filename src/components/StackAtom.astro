@@ -1,18 +1,31 @@
 ---
-import { atomOrbits } from "../data/skills";
+import { backendSkills, frontendSkills } from "../data/skills";
 import Logo from "./Logo.astro";
+
+interface Electron {
+  label: string;
+  phase: number;
+}
+
+const orbitCount = 3;
+const electrons = [...frontendSkills.items, ...backendSkills.items];
+
+const orbits: Electron[][] = Array.from({ length: orbitCount }, (_, orbit) => {
+  const labels = electrons.filter((_, index) => index % orbitCount === orbit);
+  return labels.map((label, slot) => ({ label, phase: slot / labels.length }));
+});
 ---
 
 <div class="atom" aria-hidden="true">
   <svg class="atom-orbits" viewBox="0 0 100 100" focusable="false">
     {
-      atomOrbits.map((_, index) => (
+      orbits.map((_, index) => (
         <ellipse
           class="atom-path"
           cx="50"
           cy="50"
-          rx="38"
-          ry="16"
+          rx="40.5"
+          ry="19"
           transform={`rotate(${index * 60} 50 50)`}
         />
       ))
@@ -24,15 +37,12 @@ import Logo from "./Logo.astro";
   </div>
 
   {
-    atomOrbits.map((orbit, index) => (
+    orbits.map((orbit, index) => (
       <div class="atom-orbit" data-orbit={index}>
-        {orbit.electrons.map((label, slot) => (
-          <div class="atom-x" data-slot={slot}>
+        {orbit.map((electron) => (
+          <div class="atom-x" style={`--slot-phase: ${electron.phase}`}>
             <div class="atom-y">
-              <span class="atom-chip">
-                <span class="atom-dot" />
-                {label}
-              </span>
+              <span class="atom-chip">{electron.label}</span>
             </div>
           </div>
         ))}
@@ -95,8 +105,7 @@ import Logo from "./Logo.astro";
 
   .atom-orbit {
     --tilt: 0deg;
-    --period: var(--orbit-slow);
-    --y-phase: 0.25;
+    --orbit-phase: 0;
     position: absolute;
     inset: 0;
     display: grid;
@@ -106,13 +115,12 @@ import Logo from "./Logo.astro";
 
   .atom-orbit[data-orbit="1"] {
     --tilt: 60deg;
-    --period: var(--orbit-base);
-    --y-phase: 0.75;
+    --orbit-phase: 0.1667;
   }
 
   .atom-orbit[data-orbit="2"] {
     --tilt: 120deg;
-    --period: var(--orbit-fast);
+    --orbit-phase: 0.0833;
   }
 
   .atom-x,
@@ -123,45 +131,28 @@ import Logo from "./Logo.astro";
   }
 
   .atom-x {
-    --x-start: calc(var(--atom-rx) * -1);
-    --x-delay: 0;
-    --y-delay: var(--y-phase);
-    transform: translateX(var(--x-start));
-    animation: atom-x calc(var(--period) / 2) var(--ease-sine) calc(var(--period) * var(--x-delay) * -1) infinite alternate;
-  }
-
-  .atom-x[data-slot="1"] {
-    --x-start: var(--atom-rx);
-    --x-delay: 0.5;
-    --y-delay: calc(var(--y-phase) + 0.5);
+    --phase: calc(var(--orbit-phase) + var(--slot-phase));
+    animation: atom-x calc(var(--orbit-period) / 2) var(--ease-sine) calc(var(--orbit-period) * var(--phase) * -1) infinite alternate;
   }
 
   .atom-y {
-    animation: atom-y calc(var(--period) / 2) var(--ease-sine) calc(var(--period) * var(--y-delay) * -1) infinite alternate;
+    animation: atom-y calc(var(--orbit-period) / 2) var(--ease-sine) calc(var(--orbit-period) * (var(--phase) + 0.25) * -1) infinite alternate;
   }
 
   .atom-chip {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3);
+    padding: var(--space-1) var(--space-2);
     border: var(--border-w) solid var(--line);
     border-radius: var(--radius-full);
     background: var(--surface);
     color: var(--ink-3);
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-2xs);
     line-height: var(--leading-snug);
     white-space: nowrap;
     box-shadow: var(--shadow-xs);
     transform: rotate(calc(var(--tilt) * -1));
-  }
-
-  .atom-dot {
-    width: var(--dot);
-    height: var(--dot);
-    border-radius: var(--radius-xl);
-    background: var(--accent-500);
   }
 
   @keyframes atom-x {
@@ -195,10 +186,13 @@ import Logo from "./Logo.astro";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .atom-core::after,
+    .atom-core::after {
+      animation: none;
+    }
+
     .atom-x,
     .atom-y {
-      animation: none;
+      animation-play-state: paused;
     }
   }
 </style>

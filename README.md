@@ -1,6 +1,6 @@
 # Portafolio · Luis Miguel Hernández
 
-Portafolio personal de Luis Miguel Hernández, desarrollador de software junior en Medellín, Colombia. Frontend con React, Next.js, TypeScript y Astro, y APIs con NestJS.
+Portafolio personal de Luis Miguel Hernández, desarrollador FullStack en Medellín, Colombia. Frontend con React, Next.js, TypeScript y Astro, y APIs con NestJS.
 
 - Sitio: [portafolioweb-wine.vercel.app](https://portafolioweb-wine.vercel.app/)
 - CV: [cv-one-gilt.vercel.app](https://cv-one-gilt.vercel.app/)
@@ -45,7 +45,9 @@ Mobile first, con los mismos puntos de corte en todos los archivos:
 
 En pantallas bajas (`max-height: 860px` desde 1024px, como 1280×720 o 1366×768, y `max-height: 500px` en teléfonos horizontales) el hero reduce su espaciado vertical y el átomo escala con la altura de la ventana para que todo quede visible.
 
-La página de inicio es deliberadamente corta: Hero, Experiencia a todo el ancho, estilo CV clásico (cada empresa como encabezado con su periodo discreto y, debajo, cada rol en una fila con sus fechas en una columna fija a la izquierda y el título con su descripción a la derecha; en móvil la fecha va justo encima del título), Proyectos (LucidRealtor, Novition y este portafolio con el mismo tipo de tarjeta; los proyectos privados se muestran sin enlaces ni captura), Habilidades y certificaciones (dos tarjetas de igual altura lado a lado desde 768px: Habilidades, con una etiqueta por grupo a la izquierda y sus chips a la derecha, y Certificaciones, una lista de la más reciente a la más antigua con emisor y enlace por año), Sobre mí y Contacto. Hay llamadas a la acción de contacto ("Contáctame") en el encabezado (dentro del menú desplegable en teléfonos), el hero y el cierre, y acceso al CV en el hero y en Contacto.
+El átomo del hero tiene tres órbitas elípticas que se cruzan (rotadas 0°, 60° y 120°) alrededor del logo. Sus electrones son las 12 habilidades de los grupos Frontend y Backend y APIs de `src/data/skills.ts`, cuatro por órbita y repartidas a lo largo de cada elipse; recorren su trayectoria lentamente, todas con el mismo periodo y un desfase calculado entre órbitas para que las etiquetas, siempre derechas, no se encimen. El tamaño escala con la ventana (`--atom-size`, entre 500px y 580px) y queda estático con `prefers-reduced-motion: reduce`.
+
+La página de inicio es deliberadamente corta: Hero, Experiencia a todo el ancho, estilo CV clásico (cada empresa como encabezado con su periodo discreto y, debajo, cada rol en una fila con sus fechas en una columna fija a la izquierda y el título con su descripción a la derecha; en móvil la fecha va justo encima del título), Proyectos (LucidHome, Novition y este portafolio con el mismo tipo de tarjeta; los proyectos privados se muestran sin enlaces ni captura), Habilidades y certificaciones (dos tarjetas de igual altura lado a lado desde 768px: Habilidades, con una etiqueta por grupo a la izquierda y sus chips a la derecha, y Certificaciones, una lista de la más reciente a la más antigua con emisor y enlace por año), Sobre mí y Contacto. Hay llamadas a la acción de contacto ("Contáctame") en el encabezado (dentro del menú desplegable en teléfonos), el hero y el cierre, y acceso al CV en el hero y en Contacto.
 
 Para cambiar el contenido edita los archivos de `src/data/`; los componentes solo lo pintan.
 

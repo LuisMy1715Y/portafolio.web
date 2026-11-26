@@ -14,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} · Desarrollador de Software Junior`,
-  description = `${profile.name}, desarrollador de software junior en ${profile.location}. Frontend con React, Next.js, TypeScript y Astro, y APIs con NestJS. Estudiante de Ingeniería de Software.`,
+  title = `${profile.name} · ${profile.role}`,
+  description = `${profile.name}, desarrollador FullStack en ${profile.location}. Frontend con React, Next.js, TypeScript y Astro, y APIs con NestJS. Estudiante de Ingeniería de Software.`,
 } = Astro.props;
 
 const canonical = new URL("/", Astro.site ?? Astro.url).href;

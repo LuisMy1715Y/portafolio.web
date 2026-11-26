@@ -15,9 +15,9 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "LucidRealtor",
+    title: "LucidHome",
     description:
-      "SaaS inmobiliario en un monorepo con sitio público, panel de administración y API en NestJS. Construí su design system propio en CSS puro.",
+      "Sistema para inmobiliarias en un monorepo con sitio público, panel de administración y API en NestJS. Construí su design system propio en CSS puro.",
     stack: ["TypeScript", "Next.js", "React", "NestJS", "CSS puro"],
     label: "Privado · Proyecto de empresa",
   },

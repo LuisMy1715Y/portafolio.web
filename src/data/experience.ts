@@ -14,8 +14,14 @@ export const experience: Experience[] = [
     company: "LucidBot",
     roles: [
       {
+        title: "Desarrollador FullStack Junior",
+        date: "Nov 2026 — Actualidad",
+        description:
+          "Soy el encargado de la base de datos de LucidSales, la plataforma que centraliza ventas, pedidos, catálogo e integraciones con logística. Además, desarrollo LucidHome, un sistema para inmobiliarias.",
+      },
+      {
         title: "Supervisor del Área de Soporte Técnico",
-        date: "Feb 2026 — Jul 2026",
+        date: "Feb 2026 — Oct 2026",
         description: "Lideré el equipo de soporte técnico, evalué candidatos con pruebas técnicas y capacité a los nuevos integrantes.",
       },
       {

@@ -18,7 +18,7 @@ export interface Profile {
 export const profile: Profile = {
   name: "Luis Miguel Hernández",
   initials: "LH",
-  role: "Desarrollador de software Junior",
+  role: "Desarrollador FullStack",
   headline: "Construyo interfaces web claras",
   headlineAccent: "y las APIs que las respaldan.",
   intro: "Medellín · Ingeniería de Software",
@@ -30,5 +30,5 @@ export const profile: Profile = {
   availability: "Abierto a oportunidades como desarrollador",
   photo: "/hero.png",
   about:
-    "Soy Luis Miguel Hernández, LuisMi para muchos. Empecé en soporte e implementación de asistentes de IA en LucidBot, donde aprendí a depurar, integrar APIs REST y probar antes de entregar. Hoy desarrollo software web con React, Next.js y TypeScript, y sigo creciendo en backend con NestJS. Estudio Ingeniería de Software en la I.U. Pascual Bravo y quiero sumarme a un equipo donde aportar desde el primer día.",
+    "Soy Luis Miguel Hernández, LuisMi para muchos. Empecé depurando e implementando asistentes de IA, integrando APIs REST y probando cada cambio antes de entregarlo. Hoy trabajo como desarrollador FullStack: diseño y mantengo bases de datos, construyo interfaces con React, Next.js y TypeScript, y APIs con NestJS. He trabajado en una plataforma de ventas, pedidos y logística, y en un sistema para inmobiliarias. Estudio Ingeniería de Software en la I.U. Pascual Bravo.",
 };

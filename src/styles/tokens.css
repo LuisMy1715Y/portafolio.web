@@ -30,6 +30,7 @@
   --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
 
+  --text-2xs: 12px;
   --text-xs: 13px;
   --text-sm: 14px;
   --text-body: 16px;
@@ -83,18 +84,16 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-sine: cubic-bezier(0.37, 0, 0.63, 1);
 
-  --orbit-slow: 24s;
-  --orbit-base: 18s;
-  --orbit-fast: 14s;
+  --orbit-period: 40s;
   --pulse-duration: 4s;
   --pulse-scale: 1.45;
   --pulse-opacity: 0.35;
 
   --atom-size: clamp(320px, 44vw, 380px);
-  --atom-rx: calc(var(--atom-size) * 0.38);
-  --atom-ry: calc(var(--atom-size) * 0.16);
-  --atom-core: 96px;
-  --atom-logo: 52px;
+  --atom-rx: calc(var(--atom-size) * 0.405);
+  --atom-ry: calc(var(--atom-size) * 0.19);
+  --atom-core: 72px;
+  --atom-logo: var(--logo-md);
 
   --page-max: 1160px;
   --page-gutter: var(--space-4);
@@ -132,7 +131,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --atom-size: min(clamp(400px, 40vw, 540px), 72vh);
+    --atom-size: min(clamp(500px, 42vw, 580px), 80vh);
     --hero-pad-y: var(--space-24);
   }
 }
