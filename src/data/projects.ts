@@ -40,7 +40,6 @@ export const projects: Project[] = [
       src: "/projects/portafolioweb.webp",
       alt: "Captura del portafolio web personal de Luis Miguel Hernández",
     },
-    site: "https://portafolioweb-wine.vercel.app/",
     repo: "https://github.com/LuisMy1715Y/portafolio.web",
   },
 ];
